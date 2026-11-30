@@ -1,14 +1,14 @@
 ================================================================================
   COLOUR SPLIT                                                         v0.1.0
-  OrcaSlicer plugin: split a coloured model into parts that print one by one
+  OrcaSlicer plugin: print a coloured model on any printer, piece by piece
 ================================================================================
 
   No AMS? No problem. Split it, print it, stack it.
 
-Open the Colour Split tab, load the model from your plate, click a colour to cut
-it off as a closed, printable part, and send the parts back to Orca. Each part
-keeps its own filament, so you can print every colour on its own and glue or
-click the pieces together afterwards.
+You do not need an AMS, a toolchanger or a multi-material printer to get a
+multi-colour print. Colour Split cuts your coloured model into closed parts,
+one per colour, and sends them back to Orca. You print each colour with the
+filament you have loaded, then fit the pieces together.
 
   Orca ........... 2.5.x, Windows
   Needs .......... nothing to install: one Python file, no account, no internet
@@ -19,36 +19,47 @@ click the pieces together afterwards.
 
 
 --------------------------------------------------------------------------------
+  THE IDEA
+--------------------------------------------------------------------------------
+
+  1. SPLIT IT
+     Open the Colour Split tab, press "Load from Orca plate" and click a
+     colour. It is cut off along the colour border and capped, so every part
+     is a closed solid you can slice and print on its own.
+
+  2. PRINT IT
+     Send the parts back to Orca. Each part is one object with its own
+     filament, already lying on its flattest face (Auto-orient). Put the
+     colours on separate plates and print them one after another.
+
+  3. STACK IT
+     Fit the pieces together. Choose how they join:
+       Patch ........ a plain cut, the pieces share one cut surface (glue).
+       Interlocking . the colour reaches into the body and a clearance gap is
+                      left, so the parts print separately and still fit.
+       Connectors ... pegs and sockets between the colour parts, so they line
+                      up and hold.
+
+
+--------------------------------------------------------------------------------
   WHAT IT DOES
 --------------------------------------------------------------------------------
 
-  LOAD FROM THE PLATE
+  LOAD
     "Load from Orca plate" reads the model on your plate with its colour paint.
     You can also open a 3MF (with Bambu / Orca paint), an OBJ + MTL or a binary
     STL directly in the tab.
 
   SPLIT BY COLOUR
-    Click a colour (or a region on the model) and it is cut off along the
-    colour border and capped, so every part is a closed solid. Cut methods:
-    Soap film, CDT boundary, Winding fill, Projected normal, Flat sheet and
-    Centroid cap. Splitting never changes screens: the new parts appear on the
-    bed next to the original.
+    One click on a colour splits it off. Cut methods: Soap film, CDT boundary,
+    Winding fill, Projected normal, Flat sheet and Centroid cap. The new parts
+    appear on the bed next to the original, with no change of screen.
 
-  PATCH OR INTERLOCKING
-    Patch is a plain cut: the pieces share one cut surface.
-    Interlocking extends the colour into the body and leaves a clearance gap,
-    so the parts print separately and still fit. A live preview shows what is
-    extended inward and what is not.
-
-  CONNECTORS
-    Pegs and sockets between the colour parts and on plane cuts. Round,
-    triangular or square; size as a percentage of the cut face; length and
-    tolerance are set in the Connectors tab.
-
-  MANUAL CUT AND FIT TO PRINTER
-    Up to six cut planes at once, with optional connectors. "Fit to printer"
-    cuts an oversized model to the bed (about 25 printer presets or a custom
-    size).
+  INTERLOCKING AND CONNECTORS
+    Interlocking has a live preview of what is extended inward and what is
+    not. Connectors can be round, triangular or square; their size is a
+    percentage of the cut face, and length and tolerance are set in the
+    Connectors tab.
 
   MADE FOR PRINTING
     Auto-orient lays each part on the flattest face that can really rest on
@@ -56,10 +67,14 @@ click the pieces together afterwards.
     off so a curved part sits flat. Overhang overlay, volume, weight and cost
     estimates.
 
+  MANUAL CUT AND FIT TO PRINTER
+    Up to six cut planes at once, with optional connectors. "Fit to printer"
+    cuts an oversized model to the bed (about 25 printer presets or a custom
+    size).
+
   SEND TO ORCA
-    "Send to Orca" puts the result back on the plate. Each part is one object
-    with its own filament. Orca asks how to open the file: "Open as project"
-    or "Import geometry only".
+    "Send to Orca" puts the result back on the plate. Orca asks how to open
+    the file: "Open as project" or "Import geometry only".
 
   EXTRAS
     Paint tool, size and position, mirror, repair, simplify, smooth colour
@@ -85,11 +100,12 @@ click the pieces together afterwards.
   USING IT
 --------------------------------------------------------------------------------
 
-  1. Put the model on the plate. If you want to split by colours, paint it with
-     Orca's colour tool first.
+  1. Put the model on the plate. To split by colours, paint it with Orca's
+     colour tool first.
   2. Open the Colour Split tab and press "Load from Orca plate".
-  3. Click a colour swatch, or a region on the model, to split it off.
-     Auto-orient lays the parts flat if you want it.
+  3. Click a colour swatch, or a region on the model, to split it off. Pick
+     Patch or Interlocking first, and tick "Add connectors automatically" if
+     you want pegs.
   4. Press "Send to Orca" and pick "Open as project" (replaces the plate with
      the result) or "Import geometry only" (adds the parts to the plate).
 
@@ -162,8 +178,7 @@ click the pieces together afterwards.
 --------------------------------------------------------------------------------
 
   Plugin by 0xpraet0rian  https://0xpraet0rian.github.io/
-  Source code of the app: private repository. This plugin is the published
-  build: github.com/0xpraet0rian/orca-colorsplitter
+  The source code is not public.
 
   The idea of handing a file to the running Orca like a second launch comes
   from Mesh Splitter by d-carrigg (MIT), a different plugin that splits a mesh

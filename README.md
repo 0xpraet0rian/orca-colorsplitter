@@ -80,10 +80,7 @@ tells you to add that filament in Orca.
 
 ## Source
 
-The source code of the app is **not public**: it lives in a private repository,
-[`0xpraet0rian/colorsplit`](https://github.com/0xpraet0rian/colorsplit). This repository contains the built plugin. The
-whole app is embedded in the `.py` file as a compressed, minified page, so the plugin is a single file that works offline.
-Bug reports and ideas are welcome here as issues.
+The source code is not public.
 
 ## Credits
 
