@@ -1,0 +1,175 @@
+================================================================================
+  COLOUR SPLIT                                                         v0.1.0
+  OrcaSlicer plugin: split a coloured model into parts that print one by one
+================================================================================
+
+  No AMS? No problem. Split it, print it, stack it.
+
+Open the Colour Split tab, load the model from your plate, click a colour to cut
+it off as a closed, printable part, and send the parts back to Orca. Each part
+keeps its own filament, so you can print every colour on its own and glue or
+click the pieces together afterwards.
+
+  Orca ........... 2.5.x, Windows
+  Needs .......... nothing to install: one Python file, no account, no internet
+  License ........ PolyForm Noncommercial 1.0.0 (free for personal and other
+                   non-commercial use, not for sale or commercial use)
+  Status ......... experimental, built and tested on one setup
+                   (Orca 2.5.2, Windows 11)
+
+
+--------------------------------------------------------------------------------
+  WHAT IT DOES
+--------------------------------------------------------------------------------
+
+  LOAD FROM THE PLATE
+    "Load from Orca plate" reads the model on your plate with its colour paint.
+    You can also open a 3MF (with Bambu / Orca paint), an OBJ + MTL or a binary
+    STL directly in the tab.
+
+  SPLIT BY COLOUR
+    Click a colour (or a region on the model) and it is cut off along the
+    colour border and capped, so every part is a closed solid. Cut methods:
+    Soap film, CDT boundary, Winding fill, Projected normal, Flat sheet and
+    Centroid cap. Splitting never changes screens: the new parts appear on the
+    bed next to the original.
+
+  PATCH OR INTERLOCKING
+    Patch is a plain cut: the pieces share one cut surface.
+    Interlocking extends the colour into the body and leaves a clearance gap,
+    so the parts print separately and still fit. A live preview shows what is
+    extended inward and what is not.
+
+  CONNECTORS
+    Pegs and sockets between the colour parts and on plane cuts. Round,
+    triangular or square; size as a percentage of the cut face; length and
+    tolerance are set in the Connectors tab.
+
+  MANUAL CUT AND FIT TO PRINTER
+    Up to six cut planes at once, with optional connectors. "Fit to printer"
+    cuts an oversized model to the bed (about 25 printer presets or a custom
+    size).
+
+  MADE FOR PRINTING
+    Auto-orient lays each part on the flattest face that can really rest on
+    the bed, with the least overhang. "Cut a flat base" shaves a thin layer
+    off so a curved part sits flat. Overhang overlay, volume, weight and cost
+    estimates.
+
+  SEND TO ORCA
+    "Send to Orca" puts the result back on the plate. Each part is one object
+    with its own filament. Orca asks how to open the file: "Open as project"
+    or "Import geometry only".
+
+  EXTRAS
+    Paint tool, size and position, mirror, repair, simplify, smooth colour
+    borders with a live slider. Camera presets (Front, Back, Left, Right, Top,
+    Bottom, Iso), perspective / orthographic, wireframe, X-ray, colour border
+    lines that stay on. Dark theme with a teal accent.
+
+
+--------------------------------------------------------------------------------
+  SETUP (once)
+--------------------------------------------------------------------------------
+
+  1. Plugins > Install local plugin:
+     choose colour_split_win_x86_64.py and accept the dialog.
+
+  2. Close Orca completely and start it again. After every reinstall too:
+     the old copy stays in memory until then.
+
+  3. A "Colour Split" tab appears next to Prepare and Preview.
+
+
+--------------------------------------------------------------------------------
+  USING IT
+--------------------------------------------------------------------------------
+
+  1. Put the model on the plate. If you want to split by colours, paint it with
+     Orca's colour tool first.
+  2. Open the Colour Split tab and press "Load from Orca plate".
+  3. Click a colour swatch, or a region on the model, to split it off.
+     Auto-orient lays the parts flat if you want it.
+  4. Press "Send to Orca" and pick "Open as project" (replaces the plate with
+     the result) or "Import geometry only" (adds the parts to the plate).
+
+  COLOURS AND FILAMENTS
+    Each part becomes one object on its own filament. A part that still holds
+    more than one colour keeps the other colours as paint. Colours are matched
+    by hex value to the filaments of the project you loaded, so the filament
+    numbers stay the same. A colour that is not a filament of the project gets
+    the next free number, and the tab tells you to add that filament in Orca.
+
+
+--------------------------------------------------------------------------------
+  GOOD TO KNOW
+--------------------------------------------------------------------------------
+
+  - Windows only. The file name has to end with the operating system and
+    architecture, and "Send to Orca" uses a Windows call.
+  - Orca has no plugin call for adding objects to the plate. "Send to Orca"
+    writes a 3MF and hands it to the running Orca the way a second launch of
+    Orca does. This is not a documented API, so a future Orca release may
+    change it. The file is kept in the plugin's data folder, so you can still
+    open it with File > Import.
+  - The file carries geometry, names, filaments and paint only, no print
+    settings. Keep that in mind when you choose "Open as project".
+  - Loading from the plate currently merges all objects into one model.
+    Picking a single object is not done yet.
+  - Where three or more colours meet along one curve, the parts are closed but
+    do not tile exactly (a few percent of the volume).
+  - Slicer paint is stored per triangle, so colour borders are jagged at
+    triangle size. Use "Smooth boundary".
+  - Pegs need a region of about 2 mm radius plus walls, and enough body
+    thickness behind it.
+  - Very large models (hundreds of thousands of triangles) are slow: the tab
+    runs on one thread.
+
+
+--------------------------------------------------------------------------------
+  ABOUT THE SECURITY SCAN IN ORCA
+--------------------------------------------------------------------------------
+
+  Orca scans every plugin's code and lists what it can do. This plugin has no
+  network code, no subprocess and no socket. What a scan can mention:
+
+  "Runs compiled code that can't be reviewed"  (Low)
+    The plugin calls a few Windows functions through ctypes (user32, kernel32):
+    it finds Orca's own main window and sends it the path of the file to open,
+    which is what "Send to Orca" is. No binary is shipped with the plugin.
+
+  If the scan lists something else, it is not something this plugin was
+  written to do: tell me which item and I will explain or remove it.
+
+
+--------------------------------------------------------------------------------
+  PRIVACY
+--------------------------------------------------------------------------------
+
+  - Network: none. There is no request code in the plugin or in the page, and
+    every library is bundled (no CDN), so it works offline.
+  - Files: only the plugin's own data folder,
+    %APPDATA%\OrcaSlicer\orca_plugins\plugin_data\colour_split_win_x86_64\
+    It holds the 3MF handed to Orca, a short-lived copy of your project while
+    loading the plate, and a small cs_debug.log with diagnostic lines (they can
+    include the project file path). Nothing leaves your computer. Files older
+    than an hour are removed. The plugin asks for no extra permissions.
+  - Your models are processed inside the tab and are never uploaded anywhere.
+
+
+--------------------------------------------------------------------------------
+  CREDITS
+--------------------------------------------------------------------------------
+
+  Plugin by 0xpraet0rian  https://0xpraet0rian.github.io/
+  Source code of the app: private repository. This plugin is the published
+  build: github.com/0xpraet0rian/orca-colorsplitter
+
+  The idea of handing a file to the running Orca like a second launch comes
+  from Mesh Splitter by d-carrigg (MIT), a different plugin that splits a mesh
+  by its creases. Bundled libraries: three.js, fflate, earcut, tess2 (notices
+  in THIRD_PARTY_NOTICES.md in the repository).
+
+  Personal project, not affiliated with or endorsed by the OrcaSlicer project.
+  Use at your own risk.
+================================================================================

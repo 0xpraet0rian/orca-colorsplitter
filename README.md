@@ -2,6 +2,8 @@
 
 # Colour Split for OrcaSlicer
 
+**No AMS? No problem. Split it, print it, stack it.**
+
 Split a model **by colour** into separate, closed, printable parts, right inside OrcaSlicer. A **Colour Split** tab sits
 next to *Prepare* and *Preview*: it reads the model (and its colour paint) from your plate, lets you cut it up, and
 puts the result back on the plate with each part on the right filament.
