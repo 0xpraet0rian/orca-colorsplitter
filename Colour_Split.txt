@@ -1,5 +1,5 @@
 ================================================================================
-  COLOUR SPLIT                                                         v0.1.0
+  COLOUR SPLIT                                                         v0.1.1
   OrcaSlicer plugin: print a coloured model on any printer, piece by piece
 ================================================================================
 
