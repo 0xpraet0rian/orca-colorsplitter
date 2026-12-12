@@ -107,7 +107,7 @@ filament you have loaded, then fit the pieces together.
 
   1. Plugins > Install local plugin:
      choose the file for your system (win_x86_64, linux_x86_64,
-     linux_aarch64, macos_arm64 or macos_x86_64) and accept the dialog.
+     linux_arm64, macosx_arm64 or macosx_x86_64) and accept the dialog.
 
   2. Close Orca completely and start it again. After every reinstall too:
      the old copy stays in memory until then.
@@ -204,12 +204,13 @@ filament you have loaded, then fit the pieces together.
 
   Plugin by 0xpraet0rian  https://0xpraet0rian.github.io/
   The source code is not public.
-  macOS hand-off written and tested by Deepy1975 (fork on GitHub).
+  macOS hand-off written and tested by Deepy1975
+  https://github.com/Deepy1975
 
   The idea of handing a file to the running Orca like a second launch comes
-  from Mesh Splitter by d-carrigg (MIT), a different plugin that splits a mesh
-  by its creases. Bundled libraries: three.js, fflate, earcut, tess2 (notices
-  in THIRD_PARTY_NOTICES.md in the repository).
+  from Mesh Splitter by d-carrigg (MIT), another plugin that splits a mesh by
+  its creases: https://github.com/d-carrigg/mesh-splitter
+  Bundled: three.js, fflate, earcut, tess2 (see THIRD_PARTY_NOTICES.md).
 
   Personal project, not affiliated with the OrcaSlicer project. Use at your
   own risk.

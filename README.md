@@ -52,11 +52,11 @@ Made for multi-colour 3D printing only. Dark UI, teal accent. Free for personal 
 ## Requirements
 
 - OrcaSlicer **2.5.x** with the plugin system (tested on 2.5.2).
-- **Windows, Linux or macOS.** The plugin file name must end with the OS and architecture, so there is one copy per platform (same content): `win_x86_64`, `linux_x86_64`, `linux_aarch64`, `macos_arm64`, `macos_x86_64`.
+- **Windows, Linux or macOS.** Orca Cloud expects plugin file names to end with a supported OS and architecture suffix ([list in the Orca Cloud wiki](https://cloud.orcaslicer.com/wiki/)), so there is one copy per platform (same content): `win_x86_64`, `linux_x86_64`, `linux_arm64`, `macosx_arm64` and `macosx_x86_64`.
 
 ## Install
 
-1. Download the file for your system from [`plugin/`](plugin/): `colour_split_win_x86_64.py` (Windows), `colour_split_linux_x86_64.py` / `colour_split_linux_aarch64.py` (Linux), `colour_split_macos_arm64.py` (Apple silicon) or `colour_split_macos_x86_64.py` (Intel Mac).
+1. Download the file for your system from [`plugin/`](plugin/): `colour_split_win_x86_64.py` (Windows), `colour_split_linux_x86_64.py` or `colour_split_linux_arm64.py` (Linux), `colour_split_macosx_arm64.py` (Apple silicon Mac) or `colour_split_macosx_x86_64.py` (Intel Mac).
 2. In Orca: **Plugins → Install local plugin**, pick the file, accept the dialog.
 3. Close Orca completely and start it again (an old instance of a reinstalled plugin stays in memory).
 4. A **Colour Split** tab appears next to *Prepare* / *Preview*.
