@@ -9,7 +9,7 @@
 # version = "0.1.1"
 # ///
 """
-Colour Split for OrcaSlicer 2.5.x (Windows)
+Colour Split for OrcaSlicer 2.5.x (Windows, Linux, macOS)
 
 A tab in the main window that hosts the Colour Split web app (the whole app is embedded below as PAGE_B64).
 
@@ -17,21 +17,22 @@ A tab in the main window that hosts the Colour Split web app (the whole app is e
                                                      paint) and sends it to the page in base64 chunks
   page --orca.postMessage({cmd:'send_chunk',...})---> plugin: writes the 3MF into its own data folder and hands it
                                                      to the running OrcaSlicer the way a second launch of OrcaSlicer
-                                                     does (WM_COPYDATA to the main window; OtherInstanceMessageHandler
-                                                     in OrcaSlicer's InstanceCheck.cpp). Orca then asks how to open it.
+                                                     does. Windows: WM_COPYDATA to the main window (OtherInstanceMessageHandler
+                                                     in OrcaSlicer's InstanceCheck.cpp). Linux / macOS: the OrcaSlicer
+                                                     program is started with the file, which forwards it to the running
+                                                     instance. Orca then asks how to open it.
   page --orca.postMessage({cmd:'log'|'hello'})------> plugin: debug log (cs_debug.log in the plugin's data folder)
 
 The plugin never touches the network. License: PolyForm Noncommercial 1.0.0 (same as the app).
 """
 import base64
-import ctypes
 import json
 import os
 import re
+import sys
 import time
 import traceback
 import zlib
-from ctypes import wintypes
 
 import orca
 
@@ -85,9 +86,11 @@ def safe_name(name):
     return re.sub(r"[^\w.\- ]+", "_", os.path.basename(str(name or "colorsplit.3mf"))) or "colorsplit.3mf"
 
 
-# ---- hand a file to the running OrcaSlicer (Windows) -------------------------------------------------------------
+# ---- hand a file to the running OrcaSlicer -----------------------------------------------------------------------
 def main_window():
     """OrcaSlicer's main window in this process: class wxWindowNR with the Instance_Hash_Minor property."""
+    import ctypes
+    from ctypes import wintypes
     user32, kernel32 = ctypes.windll.user32, ctypes.windll.kernel32
     me = kernel32.GetCurrentProcessId()
     found = []
@@ -111,9 +114,52 @@ def main_window():
     return found[0] if found else None
 
 
+def send_to_orca_mac(paths):
+    """macOS: opening a file with the running app delivers it as an "open document" event (same effect as a second launch).
+    Written and tested on a Mac in the Deepy1975 fork of this plugin."""
+    import subprocess
+    app = None
+    exe = os.path.abspath(sys.executable or "")
+    if ".app/" in exe:  # .../OrcaSlicer.app/Contents/MacOS/OrcaSlicer -> the bundle we are running in
+        app = exe[:exe.index(".app/") + 4]
+    if not app:  # sys.executable is not always the app: ask the loader
+        try:
+            import ctypes
+            size = ctypes.c_uint32(4096)
+            buf = ctypes.create_string_buffer(4096)
+            if ctypes.CDLL(None)._NSGetExecutablePath(buf, ctypes.byref(size)) == 0:
+                real = os.path.realpath(buf.value.decode("utf-8"))
+                if ".app/" in real:
+                    app = real[:real.index(".app/") + 4]
+        except Exception:
+            pass
+    cmd = ["/usr/bin/open", "-a", app or "OrcaSlicer", *[os.path.abspath(p) for p in paths]]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+    if r.returncode != 0:
+        raise RuntimeError("open failed: " + (r.stderr or "").strip())
+
+
+def orca_program():
+    """Where this OrcaSlicer is on Linux: the AppImage or the running binary."""
+    appimage = os.environ.get("APPIMAGE")
+    if appimage and os.path.exists(appimage):
+        return appimage
+    exe = os.path.realpath("/proc/self/exe")
+    if os.path.exists(exe):
+        return exe
+    raise RuntimeError("could not find the OrcaSlicer program")
+
+
 def send_to_orca(paths):
-    if os.name != "nt":
-        raise RuntimeError("Sending to the plate is only implemented on Windows")
+    if sys.platform == "darwin":
+        return send_to_orca_mac(paths)
+    if sys.platform != "win32":
+        import subprocess  # Linux: a second launch of OrcaSlicer hands the file to the running instance and exits
+        cmd = [orca_program(), *[os.path.abspath(p) for p in paths]]
+        subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        return
+    import ctypes
+    from ctypes import wintypes
     hwnd = main_window()
     if not hwnd:
         raise RuntimeError("OrcaSlicer's main window was not found")
